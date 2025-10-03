@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block main %}
+<main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+        <div class="bg-white rounded-2xl shadow-xl p-6 sm:p-8">
+            <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-8 text-center">
+                📚 Kitoblar ro'yxati
+            </h1>
+
+             <!-- Table  -->
+            <div class="overflow-x-auto">
+                <table class="w-full border-collapse">
+                    <thead>
+                    {% for book in books %}
+                        <tr class="bg-gradient-to-r from-blue-600 to-blue-700 text-white">
+                            {% if request.user.is_authenticated %}
+                            <th class="px-4 py-4 text-left font-semibold rounded-tl-lg">{{book.name}}</th>
+                            <th class="px-4 py-4 text-left font-semibold">{{book.author}}</th>
+                            <th class="px-4 py-4 text-left font-semibold">{{book.published_date}}</th>
+                            <th class="px-4 py-4 text-center font-semibold rounded-tr-lg">Tahrirlash/O'chirish</th>
+                        </tr>
+                             {% else %}
+                             { url 'login.html' }
+                             {% endif %}
+                    {% endfor %}
+                    </thead>
+                </table>
+            </div>
+
+             <!-- Add New Book Button  -->
+            <div class="mt-6 text-center">
+                <a href="add-book.html" class="btn-action bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold text-lg shadow-lg">
+                    ➕ Yangi kitob qo'shish
+                </a>
+            </div>
+        </div>
+</main>
+{% endblock main %}
